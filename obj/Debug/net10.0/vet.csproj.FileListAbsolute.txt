@@ -1,0 +1,14 @@
+/home/szapatar/projects/dotnet/vet/bin/Debug/net10.0/vet
+/home/szapatar/projects/dotnet/vet/bin/Debug/net10.0/vet.deps.json
+/home/szapatar/projects/dotnet/vet/bin/Debug/net10.0/vet.runtimeconfig.json
+/home/szapatar/projects/dotnet/vet/bin/Debug/net10.0/vet.dll
+/home/szapatar/projects/dotnet/vet/bin/Debug/net10.0/vet.pdb
+/home/szapatar/projects/dotnet/vet/obj/Debug/net10.0/vet.GeneratedMSBuildEditorConfig.editorconfig
+/home/szapatar/projects/dotnet/vet/obj/Debug/net10.0/vet.AssemblyInfoInputs.cache
+/home/szapatar/projects/dotnet/vet/obj/Debug/net10.0/vet.AssemblyInfo.cs
+/home/szapatar/projects/dotnet/vet/obj/Debug/net10.0/vet.csproj.CoreCompileInputs.cache
+/home/szapatar/projects/dotnet/vet/obj/Debug/net10.0/vet.dll
+/home/szapatar/projects/dotnet/vet/obj/Debug/net10.0/refint/vet.dll
+/home/szapatar/projects/dotnet/vet/obj/Debug/net10.0/vet.pdb
+/home/szapatar/projects/dotnet/vet/obj/Debug/net10.0/vet.genruntimeconfig.cache
+/home/szapatar/projects/dotnet/vet/obj/Debug/net10.0/ref/vet.dll
