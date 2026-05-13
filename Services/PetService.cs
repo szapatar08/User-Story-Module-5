@@ -25,8 +25,11 @@ public class PetService
         
         if(owner == null)
             return "The owner's patient does not exist";
+
+        Pet pet = new Pet(name, breed, age, owner, pets);
         
-        pets.Add(new Pet(name, breed, age, owner, pets));
+        patients.First(p => p.Id == id).Pets.Add(pet);
+        pets.Add(pet);
         return "Pet Successfully Registered";
     }
 
@@ -75,5 +78,74 @@ public class PetService
         }
         
         return r;
+    }
+
+    public string FilterPetByBreed(List<Pet> pets)
+    {
+        Console.Write("Please enter the breed: ");
+        string breed = Console.ReadLine()!.ToLower();
+        
+        string r = "******Pets*******\n";
+        
+        if(!pets.Exists(p => p.Breed.ToLower() == breed))
+            return "There are not pets registered with that name";
+
+        foreach (var pet in pets)
+        {
+            if(pet.Breed.ToLower() == breed)
+            {
+                r += $"Id: {pet.Id}" +
+                     $"Name: {pet.Name}\n" +
+                     $"Breed: {pet.Breed}\n" +
+                     $"Age: {pet.Age}\n" +
+                     $"Owner's Name: {pet.Owner.Name}\n\n";
+            }
+        }
+        
+        return r;  
+    }
+
+    public string PetPerBreed(List<Pet> pets)
+    {
+        string r = "";
+        
+        foreach (var pet in pets)
+        {
+            string breed = pet.Breed.ToLower();
+            int i = 0;
+            foreach (var p in pets)
+            {
+                if (p.Breed.ToLower() == breed)
+                {
+                    i += 1;
+                    pets.Remove(p);
+                }
+            }
+
+            r += $"{breed}: {i}";
+        }
+        
+        return r;
+    }
+
+    public string YoungerOlderPet(List<Pet> pets)
+    {
+        Pet younger = pets.MaxBy(p => p.Age)!;
+        Pet older = pets.MinBy(p => p.Age)!;
+
+        string r = "*****Pets*****\n" +
+                   $"Id: {younger.Id}" +
+                   $"Name: {younger.Name}\n" +
+                   $"Breed: {younger.Breed}\n" +
+                   $"Age: {younger.Age}\n" +
+                   $"Owner's Name: {younger.Owner.Name}\n\n" +
+                   $"Id: {older.Id}" +
+                   $"Name: {older.Name}\n" +
+                   $"Breed: {older.Breed}\n" +
+                   $"Age: {older.Age}\n" +
+                   $"Owner's Name: {older.Owner.Name}\n";
+        
+        return r;
+
     }
 }

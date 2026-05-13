@@ -37,7 +37,8 @@ public class PatientService
             r += $"Id: {patient.Id}\n" +
                  $"Name: {patient.Name}\n" +
                  $"Age: {patient.Age}\n" +
-                 $"Email: {patient.Email}\n\n";
+                 $"Email: {patient.Email}\n" +
+                 $"Pets Owned: {patient.Pets.Count}\n\n";
         }
         
         return r;
@@ -63,9 +64,110 @@ public class PatientService
                 r += $"Id: {patient.Id}\n" +
                      $"Name: {patient.Name}\n" +
                      $"Age: {patient.Age}\n" +
-                     $"Email: {patient.Email}\n\n";
+                     $"Email: {patient.Email}\n" +
+                     $"Pets Owned: {patient.Pets.Count}\n\n";
             }
         }
+        
+        return r;
+    }
+
+    public string FilterPatientAge(List<Patient> patients)
+    {
+        Console.Write("*****Filter by Age*****\n" +
+                      "1 - Under legal age (1 - 17)\n" +
+                      "2 - Adults (18 - 59)\n" +
+                      "3 - Elderly (60 - 120)\n" +
+                      "Please enter an option: ");
+        int op = int.Parse(Console.ReadLine()!);
+
+        string r = "*****Patients*****\n";
+
+        switch (op)
+        {
+            case 1:
+                foreach (var patient in patients)
+                {
+                    if (patient.Age < 18)
+                    {
+                        r += $"Id: {patient.Id}\n" +
+                             $"Name: {patient.Name}\n" +
+                             $"Age: {patient.Age}\n" +
+                             $"Email: {patient.Email}\n" +
+                             $"Pets Owned: {patient.Pets.Count}\n\n";
+                    }
+                }
+                break;
+            
+            case 2:
+                foreach (var patient in patients)
+                {
+                    if (patient.Age > 59)
+                    {
+                        r += $"Id: {patient.Id}\n" +
+                             $"Name: {patient.Name}\n" +
+                             $"Age: {patient.Age}\n" +
+                             $"Email: {patient.Email}\n" +
+                             $"Pets Owned: {patient.Pets.Count}\n\n";
+                    }
+                }
+                break;
+            
+            case 3:
+                foreach (var patient in patients)
+                {
+                    if (patient.Age > 17)
+                    {
+                        r += $"Id: {patient.Id}\n" +
+                             $"Name: {patient.Name}\n" +
+                             $"Age: {patient.Age}\n" +
+                             $"Email: {patient.Email}\n" +
+                             $"Pets Owned: {patient.Pets.Count}\n\n";
+                    }
+                }
+                break;
+            
+            default:
+                return "Invalid option";
+        }
+
+        return r;
+    }
+
+    public string OrderByAge(List<Patient> patients)
+    {
+        List<Patient> pat = patients.OrderByDescending(p => p.Age).ToList();
+        
+        string r = "******Patients*******\n";
+
+        foreach (var patient in pat)
+        {
+            r += $"Id: {patient.Id}\n" +
+                 $"Name: {patient.Name}\n" +
+                 $"Age: {patient.Age}\n" +
+                 $"Email: {patient.Email}\n" +
+                 $"Pets Owned: {patient.Pets.Count}\n\n";
+        }
+        
+        return r;
+    }
+
+    public string YoungerOlderPatient(List<Patient> patients)
+    {
+        Patient younger = patients.MaxBy(p => p.Age)!;
+        Patient older = patients.MinBy(p => p.Age)!;
+
+        string r = "*****Patients*****\n" +
+                   $"Id: {younger.Id}\n" +
+                   $"Name: {younger.Name}\n" +
+                   $"Age: {younger.Age}\n" +
+                   $"Email: {younger.Email}\n" +
+                   $"Pets Owned: {younger.Pets.Count}\n\n" +
+                   $"Id: {older.Id}\n" +
+                   $"Name: {older.Name}\n" +
+                   $"Age: {older.Age}\n" +
+                   $"Email: {older.Email}\n" +
+                   $"Pets Owned: {older.Pets.Count}\n";
         
         return r;
     }

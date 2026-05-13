@@ -6,6 +6,8 @@ public class Patient
     public string Name { get; set; }
     public int Age { get; set; }
     public string Email { get; set; }
+    
+    public List<Pet> Pets { get; set; }
 
     public Patient(int id, string name, int age, string email)
     {
@@ -13,5 +15,6 @@ public class Patient
         Name = name;
         Age = age;
         Email = email;
+        Pets = new List<Pet>();
     }
 }
