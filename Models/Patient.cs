@@ -5,7 +5,9 @@ public class Patient
     public int Id { get; set; }
     public string Name { get; set; }
     public int Age { get; set; }
-    public string Email { get; set; }
+    protected string Email { get; set; }
+    protected int Phone { get; set; }
+    protected string Address { get; set; }
     
     public List<Pet> Pets { get; set; }
 

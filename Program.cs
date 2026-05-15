@@ -135,7 +135,8 @@ while (t)
         Console.Write("*****VET******\n" +
                       "1 - Patients\n" +
                       "2 - Pets\n" +
-                      "3 - Quit\n" +
+                      "3 - Appointment" +
+                      "4 - Quit\n" +
                       "Please enter a valid option: ");
         try
         {
@@ -252,10 +253,40 @@ while (t)
                     break;
                 
                 case 3:
+                    Console.Write("*****Patients******\n" +
+                                  "1 - Register an appointment\n" +
+                                  "2 - Register a vaccine\n" +
+                                  "3 - Quit\n" +
+                                  "Please enter a valid option: ");
+                    int op3 = int.Parse(Console.ReadLine()!);
+                    switch (op3)
+                    {
+                        case 1:
+                            Console.WriteLine(new VetService().RegisterAppointment(pets));
+                            Console.ReadLine();
+                            break;
+                
+                        case 2:
+                            Console.WriteLine(new VetService().RegisterVaccine(pets));
+                            Console.ReadLine();
+                            break;
+                        
+                        case 3:
+                            t = false;
+                            break;
+                
+                        case >3:
+                            Console.WriteLine("Please enter a valid option");
+                            Console.ReadLine();
+                            break;
+                    }
+                    break;
+                
+                case 4:
                     t = false;
                     break;
                 
-                case >3:
+                case >4:
                     Console.WriteLine("Please enter a valid option");
                     Console.ReadLine();
                     break;

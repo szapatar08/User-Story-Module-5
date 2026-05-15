@@ -37,7 +37,6 @@ public class PatientService
             r += $"Id: {patient.Id}\n" +
                  $"Name: {patient.Name}\n" +
                  $"Age: {patient.Age}\n" +
-                 $"Email: {patient.Email}\n" +
                  $"Pets Owned: {patient.Pets.Count}\n\n";
         }
         
@@ -64,7 +63,6 @@ public class PatientService
                 r += $"Id: {patient.Id}\n" +
                      $"Name: {patient.Name}\n" +
                      $"Age: {patient.Age}\n" +
-                     $"Email: {patient.Email}\n" +
                      $"Pets Owned: {patient.Pets.Count}\n\n";
             }
         }
@@ -93,7 +91,6 @@ public class PatientService
                         r += $"Id: {patient.Id}\n" +
                              $"Name: {patient.Name}\n" +
                              $"Age: {patient.Age}\n" +
-                             $"Email: {patient.Email}\n" +
                              $"Pets Owned: {patient.Pets.Count}\n\n";
                     }
                 }
@@ -107,7 +104,6 @@ public class PatientService
                         r += $"Id: {patient.Id}\n" +
                              $"Name: {patient.Name}\n" +
                              $"Age: {patient.Age}\n" +
-                             $"Email: {patient.Email}\n" +
                              $"Pets Owned: {patient.Pets.Count}\n\n";
                     }
                 }
@@ -121,7 +117,6 @@ public class PatientService
                         r += $"Id: {patient.Id}\n" +
                              $"Name: {patient.Name}\n" +
                              $"Age: {patient.Age}\n" +
-                             $"Email: {patient.Email}\n" +
                              $"Pets Owned: {patient.Pets.Count}\n\n";
                     }
                 }
@@ -145,7 +140,6 @@ public class PatientService
             r += $"Id: {patient.Id}\n" +
                  $"Name: {patient.Name}\n" +
                  $"Age: {patient.Age}\n" +
-                 $"Email: {patient.Email}\n" +
                  $"Pets Owned: {patient.Pets.Count}\n\n";
         }
         
@@ -161,12 +155,10 @@ public class PatientService
                    $"Id: {younger.Id}\n" +
                    $"Name: {younger.Name}\n" +
                    $"Age: {younger.Age}\n" +
-                   $"Email: {younger.Email}\n" +
                    $"Pets Owned: {younger.Pets.Count}\n\n" +
                    $"Id: {older.Id}\n" +
                    $"Name: {older.Name}\n" +
                    $"Age: {older.Age}\n" +
-                   $"Email: {older.Email}\n" +
                    $"Pets Owned: {older.Pets.Count}\n";
         
         return r;

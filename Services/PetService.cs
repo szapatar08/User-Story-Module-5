@@ -8,6 +8,8 @@ public class PetService
     {
         Console.Write("Please enter the name of the pet: ");
         string name = Console.ReadLine()!;
+        Console.Write("Please enter the species of the pet: ");
+        string species = Console.ReadLine()!;
         Console.Write("Please enter the breed of the pet: ");
         string breed = Console.ReadLine()!;
         Console.Write("Please enter the age of the pet: ");
@@ -26,7 +28,7 @@ public class PetService
         if(owner == null)
             return "The owner's patient does not exist";
 
-        Pet pet = new Pet(name, breed, age, owner, pets);
+        Pet pet = new Pet(name, breed, age, owner, species, pets);
         
         patients.First(p => p.Id == id).Pets.Add(pet);
         pets.Add(pet);
@@ -44,6 +46,7 @@ public class PetService
         {
             r += $"Id: {pet.Id}" +
                  $"Name: {pet.Name}\n" +
+                 $"Species: {pet.Species}\n" +
                  $"Breed: {pet.Breed}\n" +
                  $"Age: {pet.Age}\n" +
                  $"Owner's Name: {pet.Owner.Name}\n\n";
@@ -62,18 +65,19 @@ public class PetService
         
         string r = "******Pets*******\n";
         
-        if(!pets.Exists(p => p.Name.ToLower() == name))
+        if(!pets.Exists(p => p.Name?.ToLower() == name))
             return "There are not pets registered with that name";
 
         foreach (var pet in pets)
         {
-            if(pet.Name.ToLower() == name)
+            if(pet.Name?.ToLower() == name)
             {
                 r += $"Id: {pet.Id}" +
-                  $"Name: {pet.Name}\n" +
-                  $"Breed: {pet.Breed}\n" +
-                  $"Age: {pet.Age}\n" +
-                  $"Owner's Name: {pet.Owner.Name}\n\n";
+                     $"Name: {pet.Name}\n" +
+                     $"Species: {pet.Species}\n" +
+                     $"Breed: {pet.Breed}\n" +
+                     $"Age: {pet.Age}\n" +
+                     $"Owner's Name: {pet.Owner.Name}\n\n";
             }
         }
         
@@ -87,15 +91,16 @@ public class PetService
         
         string r = "******Pets*******\n";
         
-        if(!pets.Exists(p => p.Breed.ToLower() == breed))
+        if(!pets.Exists(p => p.Breed?.ToLower() == breed))
             return "There are not pets registered with that name";
 
         foreach (var pet in pets)
         {
-            if(pet.Breed.ToLower() == breed)
+            if(pet.Breed?.ToLower() == breed)
             {
                 r += $"Id: {pet.Id}" +
                      $"Name: {pet.Name}\n" +
+                     $"Species: {pet.Species}\n" +
                      $"Breed: {pet.Breed}\n" +
                      $"Age: {pet.Age}\n" +
                      $"Owner's Name: {pet.Owner.Name}\n\n";
@@ -111,18 +116,18 @@ public class PetService
         
         foreach (var pet in pets)
         {
-            string breed = pet.Breed.ToLower();
+            string species = pet.Species.ToLower();
             int i = 0;
             foreach (var p in pets)
             {
-                if (p.Breed.ToLower() == breed)
+                if (p.Species.ToLower() == species)
                 {
                     i += 1;
                     pets.Remove(p);
                 }
             }
 
-            r += $"{breed}: {i}";
+            r += $"{species}: {i}";
         }
         
         return r;
@@ -136,11 +141,13 @@ public class PetService
         string r = "*****Pets*****\n" +
                    $"Id: {younger.Id}" +
                    $"Name: {younger.Name}\n" +
+                   $"Species: {younger.Species}\n" +
                    $"Breed: {younger.Breed}\n" +
                    $"Age: {younger.Age}\n" +
                    $"Owner's Name: {younger.Owner.Name}\n\n" +
                    $"Id: {older.Id}" +
                    $"Name: {older.Name}\n" +
+                   $"Species: {older.Species}\n" +
                    $"Breed: {older.Breed}\n" +
                    $"Age: {older.Age}\n" +
                    $"Owner's Name: {older.Owner.Name}\n";
