@@ -1,10 +1,11 @@
+using vet.Interfaces;
 using vet.Models;
 
 namespace vet.Services;
 
-public class PetService
+public class PetService : IRegistablePet<Pet, Patient>, IGeneral<Pet>
 {
-    public string RegisterPet(List<Pet> pets, List<Patient> patients)
+    public string Register(List<Pet> pets, List<Patient> patients)
     {
         Console.Write("Please enter the name of the pet: ");
         string name = Console.ReadLine()!;
@@ -35,7 +36,7 @@ public class PetService
         return "Pet Successfully Registered";
     }
 
-    public string ListPets(List<Pet> pets)
+    public string List(List<Pet> pets)
     {
         if (pets.Count == 0)
             return "There are not patients registered";
@@ -55,7 +56,7 @@ public class PetService
         return r;
     }
     
-    public string SearchPets(List<Pet> pets)
+    public string Search(List<Pet> pets)
     {
         if (pets.Count == 0)
             return "There are not patients registered";
@@ -84,7 +85,7 @@ public class PetService
         return r;
     }
 
-    public string FilterPetByBreed(List<Pet> pets)
+    public string Filter(List<Pet> pets)
     {
         Console.Write("Please enter the breed: ");
         string breed = Console.ReadLine()!.ToLower();
@@ -133,7 +134,7 @@ public class PetService
         return r;
     }
 
-    public string YoungerOlderPet(List<Pet> pets)
+    public string YoungerOlder(List<Pet> pets)
     {
         Pet younger = pets.MaxBy(p => p.Age)!;
         Pet older = pets.MinBy(p => p.Age)!;

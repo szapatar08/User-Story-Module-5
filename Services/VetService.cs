@@ -1,8 +1,10 @@
+using vet.Interfaces;
 using vet.Models;
+using vet.Interfaces;
 
 namespace vet.Services;
 
-public class VetService
+public class VetService : IVet<Pet>
 {
     public string RegisterVaccine(List<Pet> pets)
     {

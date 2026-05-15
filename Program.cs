@@ -22,7 +22,7 @@ while (t)
             switch (op)
             {
                 case 1:
-                    Console.WriteLine(new PatientService().RegisterPatient(patients));
+                    Console.WriteLine(new PatientService().Register(patients));
                     Console.ReadLine();
                     break;
                 
@@ -69,22 +69,22 @@ while (t)
                     switch (op1)
                     {
                         case 1:
-                            Console.WriteLine(new PatientService().RegisterPatient(patients));
+                            Console.WriteLine(new PatientService().Register(patients));
                             Console.ReadLine();
                             break;
                 
                         case 2:
-                            Console.WriteLine(new PatientService().ListPatients(patients));
+                            Console.WriteLine(new PatientService().List(patients));
                             Console.ReadLine();
                             break;
                 
                         case 3:
-                            Console.WriteLine(new PatientService().SearchPatient(patients));
+                            Console.WriteLine(new PatientService().Search(patients));
                             Console.ReadLine();
                             break;
                         
                         case 4:
-                            Console.WriteLine(new PatientService().FilterPatientAge(patients));
+                            Console.WriteLine(new PatientService().Filter(patients));
                             Console.ReadLine();
                             break;
                         
@@ -94,7 +94,7 @@ while (t)
                             break;
                         
                         case 6:
-                            Console.WriteLine(new PatientService().YoungerOlderPatient(patients));
+                            Console.WriteLine(new PatientService().YoungerOlder(patients));
                             Console.ReadLine();
                             break;
                         
@@ -110,7 +110,7 @@ while (t)
                     break;
                 
                 case 2:
-                    Console.WriteLine(new PetService().RegisterPet(pets, patients));
+                    Console.WriteLine(new PetService().Register(pets, patients));
                     Console.ReadLine();
                     break;
                 
@@ -158,22 +158,22 @@ while (t)
                     switch (op1)
                     {
                         case 1:
-                            Console.WriteLine(new PatientService().RegisterPatient(patients));
+                            Console.WriteLine(new PatientService().Register(patients));
                             Console.ReadLine();
                             break;
                 
                         case 2:
-                            Console.WriteLine(new PatientService().ListPatients(patients));
+                            Console.WriteLine(new PatientService().List(patients));
                             Console.ReadLine();
                             break;
                 
                         case 3:
-                            Console.WriteLine(new PatientService().SearchPatient(patients));
+                            Console.WriteLine(new PatientService().Search(patients));
                             Console.ReadLine();
                             break;
                         
                         case 4:
-                            Console.WriteLine(new PatientService().FilterPatientAge(patients));
+                            Console.WriteLine(new PatientService().Filter(patients));
                             Console.ReadLine();
                             break;
                         
@@ -183,7 +183,7 @@ while (t)
                             break;
                         
                         case 6:
-                            Console.WriteLine(new PatientService().YoungerOlderPatient(patients));
+                            Console.WriteLine(new PatientService().YoungerOlder(patients));
                             Console.ReadLine();
                             break;
                         
@@ -212,22 +212,22 @@ while (t)
                     switch (op2)
                     {
                         case 1:
-                            Console.WriteLine(new PetService().RegisterPet(pets, patients));
+                            Console.WriteLine(new PetService().Register(pets, patients));
                             Console.ReadLine();
                             break;
                 
                         case 2:
-                            Console.WriteLine(new PetService().ListPets(pets));
+                            Console.WriteLine(new PetService().List(pets));
                             Console.ReadLine();
                             break;
                 
                         case 3:
-                            Console.WriteLine(new PetService().SearchPets(pets));
+                            Console.WriteLine(new PetService().Search(pets));
                             Console.ReadLine();
                             break;
                         
                         case 4:
-                            Console.WriteLine(new PetService().FilterPetByBreed(pets));
+                            Console.WriteLine(new PetService().Filter(pets));
                             Console.ReadLine();
                             break;
                         
@@ -237,7 +237,7 @@ while (t)
                             break;
                         
                         case 6:
-                            Console.WriteLine(new PetService().YoungerOlderPet(pets));
+                            Console.WriteLine(new PetService().YoungerOlder(pets));
                             Console.ReadLine();
                             break;
                         

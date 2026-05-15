@@ -1,10 +1,11 @@
+using vet.Interfaces;
 using vet.Models;
 
 namespace vet.Services;
 
-public class PatientService
+public class PatientService : IRegistable<Patient>, IGeneral<Patient>
 {
-    public string RegisterPatient(List<Patient> patients)
+    public string Register(List<Patient> patients)
     {
         Console.Write("\nPlease enter the national id of the patient: ");
         int id = int.Parse(Console.ReadLine()!);
@@ -25,7 +26,7 @@ public class PatientService
         return "Patient Successfully Registered";
     }
 
-    public string ListPatients(List<Patient> patients)
+    public string List(List<Patient> patients)
     {
         if (patients.Count == 0)
             return "There are not patients registered";
@@ -43,7 +44,7 @@ public class PatientService
         return r;
     }
 
-    public string SearchPatient(List<Patient> patients)
+    public string Search(List<Patient> patients)
     {
         if (patients.Count == 0)
             return "There are not patients registered";
@@ -70,7 +71,7 @@ public class PatientService
         return r;
     }
 
-    public string FilterPatientAge(List<Patient> patients)
+    public string Filter(List<Patient> patients)
     {
         Console.Write("*****Filter by Age*****\n" +
                       "1 - Under legal age (1 - 17)\n" +
@@ -146,7 +147,7 @@ public class PatientService
         return r;
     }
 
-    public string YoungerOlderPatient(List<Patient> patients)
+    public string YoungerOlder(List<Patient> patients)
     {
         Patient younger = patients.MaxBy(p => p.Age)!;
         Patient older = patients.MinBy(p => p.Age)!;
